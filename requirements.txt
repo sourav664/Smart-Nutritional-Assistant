@@ -1,0 +1,7 @@
+crewai
+gradio
+openai
+pydantic
+langchain
+langchain-community
+requests
