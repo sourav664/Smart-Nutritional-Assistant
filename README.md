@@ -44,8 +44,8 @@ The project is built using the CrewAI framework, which organizes agents and task
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/sourav664/Smart-Nutritional-App.git
-   cd Smart-Nutritional-App
+   git clone https://github.com/sourav664/Smart-Nutritional-Assistant.git
+   cd Smart-Nutritional-Assistant
    ```
 2. **Create and activate a virtual environment**:
   ```bash
@@ -98,7 +98,7 @@ python main.py train <n_iterations> <output_filename> <image_path> <dietary_rest
 ## File Structure
 
 ```
-Smart-Nutritional-App-Crew/
+Smart-Nutritional-Assist-Crew/
 │
 ├── config/
 │   ├── agents.yaml               # Configuration for agents
@@ -117,10 +117,5 @@ Smart-Nutritional-App-Crew/
 
 Contributions are welcome! If you have suggestions for improvements or new features, please create a pull request or open an issue.
 
-## License
 
-This project is licensed under the MIT License. See the LICENSE file for details.
 
-## Contact
-
-For any questions or support, please contact [Hailey Thao Quach](mailto:hailey@haileyq.com).
