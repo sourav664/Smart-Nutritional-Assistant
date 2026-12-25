@@ -66,11 +66,11 @@ if __name__ == "__main__":
         workflow_type = sys.argv[3].lower()
         run(image_path, dietary_restrictions, workflow_type)
 
-    elif sys.argv[1] == "train" and len(sys.argv) == 7:
-        # Example usage: python main.py train 10 output.txt image.jpg vegan analysis
-        _, _, n_iter_str, output_filename, image_path, dietary_restrictions, workflow_type = sys.argv
-        n_iterations = int(n_iter_str)
-        train(n_iterations, output_filename, image_path, dietary_restrictions, workflow_type)
+    # elif sys.argv[1] == "train" and len(sys.argv) == 7:
+    #     # Example usage: python main.py train 10 output.txt image.jpg vegan analysis
+    #     _, _, n_iter_str, output_filename, image_path, dietary_restrictions, workflow_type = sys.argv
+    #     n_iterations = int(n_iter_str)
+    #     train(n_iterations, output_filename, image_path, dietary_restrictions, workflow_type)
 
     else:
         print("Usage: python main.py <image_path> <dietary_restrictions> <workflow_type: recipe|analysis>")

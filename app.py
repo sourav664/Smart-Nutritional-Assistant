@@ -241,4 +241,4 @@ with gr.Blocks(theme=gr.themes.Citrus(), css=css, js=js) as demo:
 
 # Launch the Gradio interface
 if __name__ == "__main__":
-    demo.launch(server_name="127.0.0.1", server_port=5000)
+    demo.launch(server_name="127.0.0.1", server_port=5000, share=True)

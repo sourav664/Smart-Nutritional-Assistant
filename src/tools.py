@@ -3,8 +3,9 @@ import os
 import base64
 import requests
 from dotenv import load_dotenv
-from langchain.tools import tool
+from crewai.tools import tool
 from PIL import Image
+from langchain_openai.chat_models import ChatOpenAI
 
 from io import BytesIO
 from typing import List, Optional
@@ -13,6 +14,8 @@ logging.basicConfig(level=logging.INFO)
 
 logging.info("Extracting ingredients from image...")
 
+load_dotenv()
+OPENAI_API_KEY = os.environ.get('OPENAI_API_KEY')
 
 
 
@@ -41,9 +44,14 @@ class ExtractIngredientsTool():
         encoded_image = base64.b64encode(image_bytes.read()).decode("utf-8")
 
         # Call the model with the encoded image
-        model = ""
-        response = model.chat(
-            messages=[
+        model = ChatOpenAI(
+            model="gpt-5.4-mini",
+            api_key=OPENAI_API_KEY,
+            max_completion_tokens=300)
+            
+    
+        response = model.invoke(
+            input=[
                 {
                     "role": "user",
                     "content": [
@@ -54,7 +62,7 @@ class ExtractIngredientsTool():
             ]
         )
 
-        return response['choices'][0]['message']['content']
+        return response.content
 
 
 class FilterIngredientsTool:
@@ -85,9 +93,11 @@ class DietaryFilterTool:
         if not dietary_restrictions:
             return ingredients
 
-        # Initialize the WatsonX model
-        model = ""
-
+        # Initialize the openai model
+        model = ChatOpenAI(
+                    model="gpt-5.4-mini",
+                    api_key=OPENAI_API_KEY,
+                    max_completion_tokens=300)
         # Create a prompt for the LLM to filter ingredients
         prompt = f"""
         You are an AI nutritionist specialized in dietary restrictions. 
@@ -98,8 +108,8 @@ class DietaryFilterTool:
         """
 
         # Send the prompt to the model for filtering
-        response = model.chat(
-            messages=[
+        response = model.invoke(
+                input=[
                 {
                     "role": "user",
                     "content": [
@@ -110,7 +120,7 @@ class DietaryFilterTool:
         )
 
         # Parse the response to return the filtered list
-        filtered = response['choices'][0]['message']['content'].strip().lower()
+        filtered = response.content.strip().lower()
         filtered_list = [item.strip() for item in filtered.split(',') if item.strip()]
         return filtered_list
 
@@ -140,7 +150,10 @@ class NutrientAnalysisTool():
         encoded_image = base64.b64encode(image_bytes.read()).decode("utf-8")
 
         # Call the model with the encoded image
-        model = ""
+        model = ChatOpenAI(
+                    model="gpt-5.4-mini",
+                    api_key=OPENAI_API_KEY,
+                    max_completion_tokens=300)
         # Assistant prompt (can be customized)
         assistant_prompt = """
             You are an expert nutritionist. Your task is to analyze the food items displayed in the image and provide a detailed nutritional assessment using the following format:
@@ -163,8 +176,8 @@ class NutrientAnalysisTool():
         For precise dietary advice or medical guidance, consult a qualified nutritionist or healthcare provider.
         Format your response exactly like the template above to ensure consistency.
         """
-        response = model.chat(
-            messages=[
+        response = model.invoke(
+            input=[
                 {
                     "role": "user",
                     "content": [
@@ -175,4 +188,4 @@ class NutrientAnalysisTool():
             ]
         )
 
-        return response['choices'][0]['message']['content']
+        return response.content

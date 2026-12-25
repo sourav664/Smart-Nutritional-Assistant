@@ -1,12 +1,6 @@
----
-title: AI_NourishBot
-app_file: app.py
-sdk: gradio
-sdk_version: 5.12.0
----
 # AI NourishBot (aka AI Dietary Crew)
 
-AI NourishBot is an AI-powered nutrition assistant that leverages advanced vision models and natural language processing to detect ingredients from food images, filter ingredients based on dietary restrictions, estimate calories, provide detailed nutrient analysis, and generate recipe suggestions. This project demonstrates the use of CrewAI, WatsonX, and other AI tools to deliver insightful and personalized nutritional feedback.
+AI NourishBot is an AI-powered nutrition assistant that leverages advanced vision models and natural language processing to detect ingredients from food images, filter ingredients based on dietary restrictions, estimate calories, provide detailed nutrient analysis, and generate recipe suggestions. This project demonstrates the use of CrewAI, OpenAI, and other AI tools to deliver insightful and personalized nutritional feedback.
 
 ## Features
 
@@ -50,7 +44,7 @@ The project is built using the CrewAI framework, which organizes agents and task
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/HaileyTQuach/Smart-Nutritional-App.git
+   git clone https://github.com/sourav664/Smart-Nutritional-App.git
    cd Smart-Nutritional-App
    ```
 2. **Create and activate a virtual environment**:
@@ -64,9 +58,7 @@ The project is built using the CrewAI framework, which organizes agents and task
   ```
 4. **Create a .env file in the root directory with the following keys**:
    ```bash
-    WATSONX_API_KEY=your_watsonx_api_key
-    WATSONX_URL=your_watsonx_url
-    WATSONX_PROJECT_ID=your_watsonx_project_id
+    OPENAI_API_KEY=your_openai_api_key
    ```
 ## Usage
 ### Run the Application
