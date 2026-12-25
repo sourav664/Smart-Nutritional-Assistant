@@ -1,121 +1,132 @@
-# AI NourishBot (aka AI Dietary Crew)
+# AI NourishBot – Smart Nutritional Assistant
 
-AI NourishBot is an AI-powered nutrition assistant that leverages advanced vision models and natural language processing to detect ingredients from food images, filter ingredients based on dietary restrictions, estimate calories, provide detailed nutrient analysis, and generate recipe suggestions. This project demonstrates the use of CrewAI, OpenAI, and other AI tools to deliver insightful and personalized nutritional feedback.
+AI NourishBot is an AI-powered nutrition assistant that analyzes food images to identify ingredients, estimate calories, and provide nutritional insights. It can also filter ingredients based on dietary preferences and suggest recipes using the available ingredients.
+
+Built with **CrewAI and OpenAI**, the project uses specialized AI agents to handle different nutrition-related tasks.
 
 ## Features
 
-- **Ingredient Detection**  
-  Detects ingredients from user-uploaded images using a vision AI model.
-
-- **Dietary Filtering**  
-  Filters detected ingredients based on user-defined dietary restrictions (e.g., vegan, gluten-free).
-
-- **Calorie Estimation**  
-  Estimates total calories from the detected ingredients.
-
-- **Nutrient Analysis**  
-  Provides a detailed breakdown of key nutrients such as protein, carbohydrates, fats, vitamins, and minerals.
-
-- **Health Evaluation**  
-  Summarizes the overall healthiness of the meal and provides a health evaluation.
-
-- **Recipe Suggestion**  
-  Generates recipe ideas based on the filtered ingredients and dietary restrictions.
+- **Ingredient Detection:** Identifies ingredients from uploaded food images using a vision model.
+- **Dietary Filtering:** Filters ingredients based on preferences such as vegan and gluten-free.
+- **Calorie Estimation:** Estimates the calories in a meal.
+- **Nutritional Analysis:** Provides insights into protein, carbohydrates, fats, vitamins, and minerals.
+- **Health Evaluation:** Gives an overview of the meal's nutritional value.
+- **Recipe Suggestions:** Recommends recipes based on available ingredients and dietary preferences.
 
 ## How It Works
 
-The project is built using the CrewAI framework, which organizes agents and tasks into workflows for two primary use cases:
+The application uses CrewAI to coordinate specialized agents across two workflows:
 
-1. **Recipe Workflow**  
-   Detects ingredients, filters them based on dietary restrictions, and suggests recipes.
+**1. Recipe Workflow**
+- Detects ingredients from a food image.
+- Filters them according to dietary restrictions.
+- Suggests recipes using the remaining ingredients.
 
-2. **Analysis Workflow**  
-   Directly estimates calories, performs nutrient analysis, and provides a health evaluation summary from a food image.
+**2. Food Analysis Workflow**
+- Analyzes the uploaded food image.
+- Estimates calories and nutritional values.
+- Provides an overall health evaluation.
+
+## Tech Stack
+
+- **Python** – Core application logic
+- **CrewAI** – Agent orchestration
+- **OpenAI** – Vision and language model capabilities
+- **LangChain** – Model integration and tools
+- **Gradio** – User interface
 
 ## Installation
 
 ### Prerequisites
 
 - Python 3.8+
-- Virtual environment (optional but recommended)
 - Git
+- OpenAI API key
 
-### Setup Instructions
+### Setup
 
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/sourav664/Smart-Nutritional-Assistant.git
-   cd Smart-Nutritional-Assistant
-   ```
-2. **Create and activate a virtual environment**:
-  ```bash
-  python -m venv venv
-  source venv/bin/activate  # On Windows: venv\Scripts\activate
-  ```
-3. **Install the required dependencies:**
-  ```bash
-  pip install -r requirements.txt
-  ```
-4. **Create a .env file in the root directory with the following keys**:
-   ```bash
-    OPENAI_API_KEY=your_openai_api_key
-   ```
-## Usage
-### Run the Application
-
-You can run the application using the following commands:
-
-1. For recipe suggestions
+1. Clone the repository:
 
 ```bash
-python main.py <image_path> <dietary_restrictions> recipe
+git clone https://github.com/sourav664/Smart-Nutritional-Assistant.git
+cd Smart-Nutritional-Assistant
 ```
 
-Example:
+2. Create and activate a virtual environment:
+
+```bash
+python -m venv venv
+
+# Windows
+venv\Scripts\activate
+
+# macOS / Linux
+source venv/bin/activate
+```
+
+3. Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+4. Create a `.env` file in the project root:
+
+```env
+OPENAI_API_KEY=your_openai_api_key
+```
+
+## Usage
+
+### Launch the application
+
+If you're using the Gradio interface:
+
+```bash
+python app.py
+```
+
+### Run from the command line
+
+**Recipe suggestions:**
 
 ```bash
 python main.py food.jpg vegan recipe
 ```
 
-2. For food analysis
-
-```bash
-python main.py <image_path> analysis
-```
-
-Example:
+**Food analysis:**
 
 ```bash
 python main.py food.jpg analysis
 ```
 
-3. For training (future functionality - TODO)
+## Project Structure
 
-```bash
-python main.py train <n_iterations> <output_filename> <image_path> <dietary_restrictions> <workflow_type>
-```
-
-## File Structure
-
-```
-Smart-Nutritional-Assist-Crew/
+```text
+Smart-Nutritional-Assistant/
 │
 ├── config/
-│   ├── agents.yaml               # Configuration for agents
-│   └── tasks.yaml                # Configuration for tasks
+│   ├── agents.yaml
+│   └── tasks.yaml
 │
 ├── src/
-│   ├── crew.py                   # Crew definitions (agents, tasks, workflows)
-│   ├── tools.py                  # Tool definitions for ingredient detection, filtering, etc.
-│   └── main.py                   # Main script for running the application
+│   ├── crew.py
+│   ├── tools.py
+│   └── main.py
 │
-├── requirements.txt              # Python dependencies
-└── README.md                     # Project documentation
+├── app.py
+├── requirements.txt
+├── .env
+└── README.md
 ```
+
+## Future Improvements
+
+- Improve portion-size detection and calorie estimation.
+- Add support for more dietary preferences.
+- Improve nutritional estimates using verified food databases.
+- Add personalized meal recommendations.
 
 ## Contributing
 
-Contributions are welcome! If you have suggestions for improvements or new features, please create a pull request or open an issue.
-
-
-
+Suggestions, bug reports, and contributions are welcome. Feel free to open an issue or submit a pull request.
